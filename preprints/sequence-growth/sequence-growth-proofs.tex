@@ -1,0 +1,168 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two conjectures on the growth of integer sequences},pdfauthor={OpenAI Codex}}
+\definecolor{ink}{RGB}{28,48,65}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\newcommand{\parttitle}[1]{\vspace{2pt}{\color{ink}\Large\bfseries #1}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\vspace{5pt}{\color{ink}\large\bfseries #1}\par}
+\raggedbottom
+\begin{document}
+{\small\sffamily\color{ink} RESEARCH NOTE\hfill 28 November 2026}\par
+{\LARGE\bfseries Two conjectures on the growth\\of integer sequences\par}
+\smallskip
+\parttitle{The mean of a multiplicative function}
+Let $D(1)=1$. If $p$ is prime and $e\ge1$, define $D(p^e)=e p^{e-1}$, and multiply these values across distinct primes. For example, $D(12)=D(2^2)D(3)=4$. Every squarefree integer has value $1$, while repeated prime factors can give much larger values. How fast does the average of $D(1),\ldots,D(n)$ grow?
+
+\textbf{Theorem.} For $S(x)=\sum_{n\le x}D(n)$ and real $x\to\infty$,
+\[
+ \boxed{\displaystyle
+ \log\frac{S(x)}{x}\ \sim\ \left(\frac32\right)^{5/3}
+ \left(\frac{\log x}{\log\log x}\right)^{2/3}.}
+\]
+All logarithms are natural, and $f\sim g$ means $f/g\to1$. This proves Le Duy Phuc's summatory conjecture of 27 November 2026 in OEIS A203639. In particular, the average grows faster than every fixed power of $\log x$ and slower than every fixed positive power of $x$. \href{https://github.com/oeis/oeisdata/blob/1adc65f9f1fda16f4c380b63a2d49e283518ee11/seq/A203/A203639.seq}{Dated conjecture.}
+
+\sub{1. A positive divisor sum}
+Define a multiplicative function $b$ by $b(1)=1$ and $b(p^e)=D(p^e)-D(p^{e-1})$. Then $b(p)=0$, and $b(p^e)>0$ for $e\ge2$. Telescoping on each prime power gives $D(n)=\sum_{d\mid n}b(d)$. Put $U(t)=\sum_{d\le e^t}b(d)/d$. Since $y/2\le\lfloor y\rfloor\le y$ for $y\ge1$,
+\[
+ \tfrac12 x U(\log x)\le S(x)=\sum_{d\le x}b(d)\lfloor x/d\rfloor\le x U(\log x).
+ \tag{1}
+\]
+Consequently $\log(S(x)/x)=\log U(\log x)+O(1)$.
+
+For $s>0$ let $G(s)=\sum_{d\ge1} b(d)d^{-1-s}$ and $H(s)=\log G(s)$. The geometric series $\sum_{e\ge1}e q^e=q/(1-q)^2$ gives
+\[
+ G(s)=\frac{1}{\zeta(1+s)}
+ \prod_p(1+w_p),\qquad
+ w_p=\frac{1}{p}\frac{e^{-s\log p}}{(1-e^{-s\log p})^2}.
+ \tag{2}
+\]
+The local series for $D$ is $1+w_p$. Multiplying by $1-p^{-1-s}$ takes successive differences. For each fixed $s>0$ the product converges, since $w_p=O_s(p^{-1-s})$.
+
+\newpage
+\parttitle{The primes that determine the average}
+\sub{2. The logarithm of the Euler product}
+Write $L=\log(1/s)$, with $s\downarrow0$. We will show that
+\[
+                      H(s)\sim \frac{1}{8s^2L^2}.                 \tag{3}
+\]
+The only prime-distribution estimate required is
+\[
+ R(Y):=\sum_{p>Y}\frac{1}{p(\log p)^2}\sim\frac{1}{2(\log Y)^2}.
+ \tag{4}
+\]
+For completeness, apply partial summation to $g(u)=1/(u\log^2 u)$. It gives $R(Y)=-\pi(Y)g(Y)+\int_Y^\infty\pi(u)(-g'(u))\,du$. The prime number theorem $\pi(u)\sim u/\log u$ makes the integral asymptotic to $\int_Y^\infty du/(u\log^3 u)=1/(2\log^2Y)$, while the boundary term is $O(1/\log^3Y)$. \href{https://pub.math.leidenuniv.nl/~evertsejh/ant20-6.pdf}{Prime number theorem, Theorem 6.1.1.}
+
+\textbf{Upper bound.} For $v>0$, $e^{-v}/(1-e^{-v})^2=(2\sinh(v/2))^{-2}\le v^{-2}$. Hence $w_p\le 1/(s^2p\log^2p)$. Set $Y=s^{-2}/L^4$. For $p\le Y$, each $\log(1+w_p)=O(L)$, uniformly, and there are at most $Y$ such primes. Their total is $O(s^{-2}L^{-3})$. For $p>Y$, use $\log(1+w_p)\le w_p$ and (4). Since $\log Y\sim2L$, this contribution is at most
+\[
+                s^{-2}R(Y)\sim\frac{1}{8s^2 L^2}.
+\]
+
+\textbf{Lower bound.} Keep only primes $s^{-2}<p\le\exp(L^2)$. Uniformly in this range, $s\log p\le sL^2\to0$, and $w_p\le 1/(4L^2)$. Therefore
+\[
+ \log(1+w_p)=\frac{1+o(1)}{s^2p(\log p)^2}
+\]
+with uniform relative error. By (4) the retained sum is asymptotic to
+\[
+ s^{-2}\big(R(s^{-2})-R(\exp(L^2))\big)\sim\frac{1}{8s^2L^2}.
+\]
+Finally, $1\le\zeta(1+s)\le1+1/s$ by integral comparison. Its logarithm is $O(L)$ and cannot affect (3). The two estimates establish (3).
+
+\newpage
+\parttitle{Recovering the sum from its transform}
+\sub{3. An elementary concentration argument}
+Give the point $u=\log d$ probability $b(d)d^{-1-s}/G(s)$ and call the resulting law $\mathbb P_s$. Put $v_s=2H(s)/s$. For each fixed $0<\delta<1$,
+\[
+ \mathbb P_s\{(1-\delta)v_s\le u\le(1+\delta)v_s\}=1-o(1)
+ \qquad(s\downarrow0).                                           \tag{5}
+\]
+To prove (5), take a small fixed $h\in(0,1)$. Apply Markov's inequality to $e^{hsu}$ for the upper tail and $e^{-hsu}$ for the lower tail. The logarithms of the resulting bounds, divided by $H(s)$, tend by (3) respectively to
+\[
+ (1-h)^{-2}-1-2h(1+\delta),\qquad (1+h)^{-2}-1+2h(1-\delta).
+\]
+Both expressions vanish at $h=0$ and have derivative $-2\delta$ there. Choosing $h>0$ sufficiently small makes both negative. As $H(s)\to\infty$, each tail has probability tending to zero.
+
+For $t\ge0$, $U(t)=G(s)\,\mathbb E_s[e^{su}\mathbf 1_{u\le t}]$. Thus
+\begin{align*}
+ \log U(v_s)&\le H(s)+s v_s=3H(s),\\
+ \log U((1+\delta)v_s)&\ge H(s)+s(1-\delta)v_s+\log(1-o(1))\\
+                     &=(3-2\delta)H(s)+o(1).
+\end{align*}
+Since $G(s)$ is a convergent Dirichlet series with nonnegative coefficients and positive terms beyond $d=1$, $H(s)$ is positive, continuous and decreasing for $s>0$. Hence $v_s$ ranges continuously through all sufficiently large positive values as $s\downarrow0$. There is no subsequence restriction.
+
+Put $J(t)=(t/\log t)^{2/3}$ for $t>1$. From (3),
+\[
+ v_s\sim\frac{1}{4s^3 L^2},\qquad \log v_s\sim3L,\qquad
+ \frac{H(s)}{J(v_s)}\longrightarrow \frac{12^{2/3}}8.
+\]
+Also $J((1+\delta)v_s)/J(v_s)\to(1+\delta)^{2/3}$. The upper bound gives $\limsup\log U(t)/J(t)\le3\cdot12^{2/3}/8$. The lower bound gives a liminf of at least $(3-2\delta)12^{2/3}/(8(1+\delta)^{2/3})$. Letting $\delta\downarrow0$ identifies the limit as $3\cdot12^{2/3}/8=(3/2)^{5/3}$. Substitution in (1) proves the theorem.\hfill $\square$
+
+\textbf{Source and priority.} The OEIS history records Phuc's conjecture and a supporting plot. Cohen and Iannucci study the same function under iteration. A search under the sequence identifier, function name, defining formula and summatory growth law found no earlier public proof of this assertion as of 28 November 2026. Priority remains provisional. \href{https://oeis.org/history?seq=A203639}{OEIS history}. \href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Cohen/cohen6.html}{Cohen and Iannucci, \emph{Derived Sequences}}.
+\newpage
+\parttitle{The exact prefactor for A023433}
+
+Write $a_n$ for the coefficients of $G(z)$, the power series with $G(0)=1$ satisfying
+\[
+ z^3G(z)^2-(1-z+z^3+z^4)G(z)+1=0.
+\]
+Let $D=2.0423505898\ldots$ be the growth rate recorded in OEIS. Then
+\[
+ a_n\sim \frac12\sqrt{\frac{D^4-2D^3+5D^2+D}{\pi}}\,
+                  \frac{D^n}{n^{3/2}}.
+\]
+This proves the exact expression proposed by Le Duy Phuc on 27 November 2026.
+We first derive a coefficient estimate for a family of quadratic series and then identify the constant algebraically.
+
+\sub{A family of quadratic series}
+Let $d\ge1$ and $m\ge0$ be integers. Put $S_m(z)=\sum_{j=0}^{m-1}z^j$, including $S_0=0$. Define $G$ recursively by
+\[
+ G=1+zG+z^d(G-S_m)G.
+\]
+Set $H=G-S_m$ and $Q=z+z^d S_m$. Since $(1-z)S_m=1-z^m$, we get
+\[
+ H=z^m+QH+z^dH^2,\qquad
+ H=\frac{1-Q-\sqrt{\Delta}}{2z^d},\qquad
+ \Delta=(1-Q)^2-4z^{d+m}.
+\]
+The branch has $\sqrt{\Delta(0)}=1$. Rationalising the numerator shows that the apparent pole at zero is removable. The recurrence determines every coefficient.
+
+There is a unique $\rho\in(0,1)$ satisfying
+$Q(\rho)+2\rho^{(d+m)/2}=1$, since the left side increases strictly from zero to a value greater than one. Every complex zero $w$ of $\Delta$ obeys
+\[
+ 1\le |Q(w)|+|1-Q(w)|\le Q(|w|)+2|w|^{(d+m)/2}.
+\]
+Thus $|w|\ge\rho$. Equality requires $Q(w)$ to be nonnegative real and every monomial in $Q(w)$ to have the same argument. The term $w$ occurs in $Q(w)$ with positive coefficient, so $w=\rho$. Also
+\[
+ \Delta'(\rho)=-2(1-Q(\rho))Q'(\rho)-4(d+m)\rho^{d+m-1}<0.
+\]
+This zero is simple. The leading term of $\sqrt{\Delta(z)}$ at $\rho$ is
+$\sqrt{-\rho\Delta'(\rho)}(1-z/\rho)^{1/2}$. Because $\Delta$ is a polynomial, there is a slightly larger disk containing no other zero. Slitting it outward from $\rho$ supplies the domain for square-root coefficient transfer. Using $[z^n](1-z)^{1/2}\sim-1/(2\sqrt{\pi}n^{3/2})$ gives
+\[
+ [z^n]G(z)\sim
+ \frac{\sqrt{-\rho\Delta'(\rho)}}{4\rho^d\sqrt{\pi}}\,
+ \frac{\rho^{-n}}{n^{3/2}}.
+\]
+Here adding the polynomial $S_m$ has no effect on the asymptotic. The transfer step is the square-root case of Flajolet and Sedgewick, \href{https://algo.inria.fr/flajolet/Publications/book.pdf}{\emph{Analytic Combinatorics}}, Chapter VI.
+
+\newpage
+\parttitle{Evaluating the constant}
+Take $(d,m)=(3,2)$. Then $S_m=1+z$ and the defining equation is exactly the OEIS quadratic above. Put
+\[
+ p(z)=z^5+2z^4+z^3-z^2+2z-1.
+\]
+Since $\Delta(z)=(1-z-z^3-z^4)^2-4z^5=(z^3-1)p(z)$, we have $p(\rho)=0$. Consequently $D=1/\rho$ satisfies $D^5-2D^4+D^3-D^2-2D-1=0$. This identifies the indicated root uniquely: $p$ increases strictly on $[0,1]$, as $p'(z)=5z^4+8z^3+3z^2+2(1-z)>0$.
+
+Direct multiplication gives the polynomial identity
+\[
+ -z\Delta'(z)-4(z^2-2z^3+5z^4+z^5)
+ =-2z(4z^2-z+1)p(z).
+\]
+Set $z=\rho$ and divide by $16\pi\rho^6$. The left side gives the difference between the squared amplitude from the family estimate and $(D^4-2D^3+5D^2+D)/(4\pi)$. Both amplitudes are positive, which proves the claim.
+
+\sub{Source and priority}
+The \href{https://github.com/oeis/oeisdata/blob/1adc65f9f1fda16f4c380b63a2d49e283518ee11/seq/A023/A023433.seq}{OEIS entry, archived 28 November 2026}, credits Olivier G\'erard for the sequence, V\'aclav Kot\v{e}\v{s}ovec for the 2014 growth rate and numerical amplitude, and Le Duy Phuc for the radical. In the \href{https://oeis.org/history?seq=A023433}{revision history}, Phuc describes the integer-relation search and its 101-digit numerical check in revision 28. Kot\v{e}\v{s}ovec reviewed and approved the entry in revisions 30 and 31 with the formula labelled a conjecture. The algebraic generating function and the coefficient-transfer method predate this calculation. We found no earlier public proof of the exact radical. The search cannot establish worldwide priority.
+\end{document}
